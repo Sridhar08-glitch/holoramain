@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lenis smooth-scroll — recommended overrides so Lenis's own rAF-driven
+   scroll doesn't fight the CSS `scroll-behavior: smooth` above, and so
+   fixed/sticky UI (Header, ScrollProgress, custom cursor) keeps working. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom cursor — only ever hides the native cursor on fine-pointer
+   (mouse/trackpad) devices, and only once CustomCursor.jsx has confirmed
+   that via matchMedia and added this class to <html>. Touch devices never
+   get this class, so the real cursor/tap behaviour is untouched there. */
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none;
+  }
+}
+
+body {
+  @apply bg-white text-slate-900 font-sans antialiased transition-colors duration-300 dark:bg-brand-night dark:text-white;
+}
+
+::selection {
+  @apply bg-brand-gold text-brand-purpledark;
+}
+
+/* Custom focus ring — a signature gold offset instead of the browser default */
+:focus-visible {
+  outline: 2px solid #f4be69;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.32em] text-brand-gold;
+}
+
+.eyebrow::before {
+  content: '';
+  @apply h-[2px] w-8 flex-shrink-0 bg-brand-gold;
+}
+
+/* Eyebrow variant for use on sections that follow the site's light/dark
+   theme (white or slate-50 in light mode, near-black in dark mode) rather
+   than sections that are always on a dark brand-purple background. Plain
+   brand-gold text on a white/slate-50 surface fails contrast badly
+   (~1.7:1) — this swaps to brand-purple in light mode, which reads clearly
+   against those light surfaces, and keeps the signature gold once the
+   surface itself goes dark. Use `.eyebrow` (unchanged) for hero/CTA/banner
+   sections that are always on brand-purple/brand-night regardless of theme. */
+.eyebrow-onlight {
+  @apply inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.32em] text-brand-purple dark:text-brand-gold;
+}
+
+.eyebrow-onlight::before {
+  content: '';
+  @apply h-[2px] w-8 flex-shrink-0 bg-brand-purple dark:bg-brand-gold;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Buttons — sliding-fill interaction instead of a flat color swap */
+.btn {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn span {
+  @apply relative z-10;
+}
+
+.btn-gold {
+  @apply btn border-2 border-brand-gold bg-brand-gold text-brand-purpledark;
+}
+
+.btn-gold::before {
+  content: '';
+  z-index: -1;
+  @apply absolute inset-0 -translate-x-full bg-brand-purpledark transition-transform duration-300 ease-out;
+}
+
+.btn-gold:hover::before {
+  @apply translate-x-0;
+}
+
+.btn-gold:hover {
+  @apply text-brand-gold;
+}
+
+.btn-outline {
+  @apply btn border-2 border-white/60 bg-transparent text-white;
+}
+
+.btn-outline::before {
+  content: '';
+  z-index: -1;
+  @apply absolute inset-0 -translate-x-full bg-brand-gold transition-transform duration-300 ease-out;
+}
+
+.btn-outline:hover::before {
+  @apply translate-x-0;
+}
+
+.btn-outline:hover {
+  @apply border-brand-gold text-brand-purpledark;
+}
+
+.btn-purple {
+  @apply btn border-2 border-brand-purple bg-brand-purple text-white;
+}
+
+.btn-purple::before {
+  content: '';
+  z-index: -1;
+  @apply absolute inset-0 -translate-x-full bg-brand-gold transition-transform duration-300 ease-out;
+}
+
+.btn-purple:hover::before {
+  @apply translate-x-0;
+}
+
+.btn-purple:hover {
+  @apply border-brand-gold text-brand-purpledark;
+}
+
+.btn-white {
+  @apply btn border-2 border-white bg-white text-brand-purpledark;
+}
+
+.btn-white::before {
+  content: '';
+  z-index: -1;
+  @apply absolute inset-0 -translate-x-full bg-brand-gold transition-transform duration-300 ease-out;
+}
+
+.btn-white:hover::before {
+  @apply translate-x-0;
+}
+
+.btn-white:hover {
+  @apply border-brand-gold text-brand-purpledark;
+}
+
+.section {
+  @apply py-16 sm:py-24;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-brand-nightsoft;
+}
+
+/* Horizontal drag-scroll rows */
+.drag-row {
+  @apply flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6;
+  scrollbar-width: thin;
+  scrollbar-color: #600782 transparent;
+}
+
+.drag-row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.drag-row::-webkit-scrollbar-thumb {
+  background-color: rgba(96, 7, 130, 0.35);
+  border-radius: 999px;
+}
+
+.drag-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Legal reading typography — elegant, generous, book-like */
+.prose-legal {
+  @apply text-[1.05rem];
+}
+
+.prose-legal h1 {
+  @apply scroll-mt-32 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-brand-purple mt-14 mb-5 pb-3 border-b border-slate-100 first:mt-0 dark:text-white dark:border-white/10;
+}
+
+.prose-legal h2 {
+  @apply scroll-mt-32 font-display text-xl sm:text-2xl font-semibold text-brand-purple mt-10 mb-3 dark:text-white;
+}
+
+.prose-legal h3 {
+  @apply scroll-mt-32 text-lg font-bold text-slate-900 mt-6 mb-2 dark:text-white;
+}
+
+.prose-legal p {
+  @apply text-slate-600 leading-[1.85] mb-4 max-w-[68ch] dark:text-white/70;
+}
+
+.prose-legal ul {
+  @apply list-disc pl-6 mb-4 space-y-2 text-slate-600 max-w-[68ch] dark:text-white/70;
+}
+
+.prose-legal li {
+  @apply leading-[1.85];
+}
+
+.prose-legal strong {
+  @apply font-semibold text-brand-purpledark dark:text-brand-gold;
+}
